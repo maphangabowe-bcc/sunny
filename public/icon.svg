@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#1B4332"/>
+  <circle cx="256" cy="256" r="200" fill="#2D6A4F"/>
+  <path d="M96 340c45-28 96-38 160-38s115 10 160 38v76c0 30-24 54-54 54H150c-30 0-54-24-54-54v-76z" fill="#52B788"/>
+  <!-- Woven Basket -->
+  <path d="M138 264h236l-28 110c-4 14-16 24-31 24H197c-15 0-27-10-31-24l-28-110z" fill="#D4A373" stroke="#2C1E16" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="124" y="242" width="264" height="32" rx="16" fill="#E6CCB2" stroke="#2C1E16" stroke-width="14"/>
+  <path d="M160 314h192M174 354h164" stroke="#9C6644" stroke-width="10" stroke-linecap="round"/>
+  <!-- Strawberry in basket -->
+  <path d="M256 132c-34 0-58 24-58 58 0 38 30 72 58 84 28-12 58-46 58-84 0-34-24-58-58-58z" fill="#E63946" stroke="#2C1E16" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M214 146c14-20 30-26 42-26s28 6 42 26c-14 6-26 4-42 0-16 4-28 6-42 0z" fill="#40916C" stroke="#2C1E16" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="236" cy="186" r="5" fill="#FDE68A"/>
+  <circle cx="274" cy="192" r="5" fill="#FDE68A"/>
+  <circle cx="256" cy="218" r="5" fill="#FDE68A"/>
+  <!-- Golden Spark -->
+  <path d="M366 138l10 20 20 10-20 10-10 20-10-20-20-10 20-10 10-20z" fill="#FACC15" stroke="#2C1E16" stroke-width="8" stroke-linejoin="round"/>
+</svg>
