@@ -179,7 +179,7 @@ export default function App() {
         checkUnlock('combo_star', rawSummary.bestCombo >= 8);
         checkUnlock('picnic_chef', rawSummary.ordersCompleted >= 3);
         checkUnlock('star_dasher', rawSummary.starsCaught >= 3);
-        checkUnlock('meadow_champion', rawSummary.score >= 600);
+        checkUnlock('meadow_champion', rawSummary.score >= 75);
 
         const mergedTrophies = [...prev.unlockedTrophies, ...earnedNow];
 

@@ -294,7 +294,7 @@ export function OptionsSheet({
                         Level 2+ Hazards:
                       </strong>{' '}
                       Dodge bees and wind gusts, and dash for shooting stars
-                      (+75 pts).
+                      (+10 pts).
                     </span>
                   </li>
                 </ul>

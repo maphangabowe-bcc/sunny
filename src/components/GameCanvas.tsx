@@ -59,7 +59,7 @@ function createCraving(orderIndex: number): PicnicCraving {
     label: picked.label,
     targetCount,
     collected: 0,
-    bonusPoints: 100 + orderIndex * 25,
+    bonusPoints: 10 + orderIndex * 5,
   };
 }
 
@@ -607,9 +607,9 @@ export function GameCanvas({
               s.squashX = 1.16;
               s.squashY = 0.86;
 
-              const comboMultiplier = s.combo >= 8 ? 2 : s.combo >= 4 ? 1.5 : 1;
+              const streakBonus = s.combo >= 12 ? 2 : s.combo >= 6 ? 1 : 0;
               const basePts = ITEM_METADATA[item.kind].points;
-              const earned = Math.round(basePts * comboMultiplier);
+              const earned = basePts + streakBonus;
               s.score += earned;
 
               if (item.kind === 'magnet') {
@@ -681,7 +681,7 @@ export function GameCanvas({
                 soundStudio.playCritterGiggle(critterRef.current.id, s.combo);
                 haptics.tapCatch();
                 const label =
-                  s.combo >= 4 ? `+${earned} (${s.combo}x)` : `+${earned}`;
+                  s.combo >= 6 ? `+${earned} (${s.combo}x)` : `+${earned}`;
                 addFloatingText(
                   item.x,
                   PLAYER_Y - 48,
@@ -735,8 +735,7 @@ export function GameCanvas({
                     22,
                     'star',
                   );
-                  // Acorn shower!
-                  spawnItem('acorn');
+                  // Acorn treat!
                   spawnItem('acorn');
                 }
               }
