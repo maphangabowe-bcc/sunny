@@ -8,6 +8,8 @@ import {
 export const MEADOW_BACKDROP_URL =
   '/src/assets/images/meadow_backdrop_1796209763402.jpg';
 
+export const SMART_LINK_URL = 'https://playabledownload.com/1924476';
+
 export const CRITTERS: CritterProfile[] = [
   {
     id: 'pip',

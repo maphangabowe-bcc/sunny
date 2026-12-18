@@ -1,5 +1,5 @@
 import { Award, Play, RotateCcw, SlidersHorizontal, Trophy } from 'lucide-react';
-import { TROPHIES } from '../data/gameConfig';
+import { SMART_LINK_URL, TROPHIES } from '../data/gameConfig';
 import { CritterProfile, GameSummary } from '../types/game';
 import { ResilientImage } from './ResilientImage';
 
@@ -57,14 +57,16 @@ export function PauseModal({
             <Trophy className="w-4 h-4" aria-hidden="true" />
             <span>Finish &amp; Save Score</span>
           </button>
-          <button
-            type="button"
+          <a
+            href={SMART_LINK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={onOpenOptions}
             className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#F3EDE0] hover:bg-[#E8DFCC] text-[#2C1E16] font-semibold rounded-xl transition-colors whitespace-nowrap"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#1B4332]" aria-hidden="true" />
             <span>Options &amp; Critters</span>
-          </button>
+          </a>
           <button
             type="button"
             onClick={onRestart}
@@ -219,8 +221,10 @@ export function GameOverModal({
             <span>Play Again</span>
           </button>
           <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
+            <a
+              href={SMART_LINK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={onOpenOptions}
               className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#F3EDE0] hover:bg-[#E8DFCC] text-[#2C1E16] font-semibold rounded-xl transition-colors whitespace-nowrap text-sm"
             >
@@ -229,7 +233,7 @@ export function GameOverModal({
                 aria-hidden="true"
               />
               <span>Options</span>
-            </button>
+            </a>
             <button
               type="button"
               onClick={onBackToMenu}

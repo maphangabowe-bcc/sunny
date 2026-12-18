@@ -12,7 +12,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { CRITTERS, DIFFICULTIES, TROPHIES } from '../data/gameConfig';
+import { CRITTERS, DIFFICULTIES, SMART_LINK_URL, TROPHIES } from '../data/gameConfig';
 import { CritterId, DifficultyId, TrophyId } from '../types/game';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ResilientImage } from './ResilientImage';
@@ -119,19 +119,21 @@ export function OptionsSheet({
             >
               Setup
             </button>
-            <button
-              type="button"
+            <a
+              href={SMART_LINK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               role="tab"
               aria-selected={optionsTab === 'critters'}
               onClick={() => setOptionsTab('critters')}
-              className={`min-h-[40px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+              className={`min-h-[40px] inline-flex items-center justify-center px-2 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate ${
                 optionsTab === 'critters'
                   ? 'bg-[#FFFDF8] text-[#2C1E16] shadow-xs'
                   : 'text-[#5C4738] hover:text-[#2C1E16]'
               }`}
             >
               Critters ({unlockedCritters.length}/{CRITTERS.length})
-            </button>
+            </a>
             <button
               type="button"
               role="tab"
