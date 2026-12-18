@@ -3,6 +3,7 @@ import { soundStudio } from './audio/soundEffects';
 import { GameCanvas } from './components/GameCanvas';
 import { OptionsSheet } from './components/OptionsSheet';
 import { GameOverModal, PauseModal } from './components/Overlays';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { TitleMenu } from './components/TitleMenu';
 import { TopHud } from './components/TopHud';
 import { CRITTERS } from './data/gameConfig';
@@ -72,6 +73,13 @@ export default function App() {
   const [hud, setHud] = useState<HudSnapshot | null>(null);
   const [summary, setSummary] = useState<GameSummary | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.location.pathname === '/privacy' ||
+      new URLSearchParams(window.location.search).get('privacy') === '1'
+    );
+  });
   const isOnline = useOnlineStatus();
 
   useEffect(() => {
@@ -160,8 +168,19 @@ export default function App() {
   const handleReturnHome = () => {
     soundStudio.playButtonClick();
     setOptionsOpen(false);
+    setPrivacyOpen(false);
     setSummary(null);
     setGameState('TITLE_MENU');
+  };
+
+  const handleResetProgress = () => {
+    soundStudio.playButtonClick();
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setSave(DEFAULT_SAVE);
   };
 
   const handleGameOver = useCallback(
@@ -271,6 +290,10 @@ export default function App() {
               soundStudio.playButtonClick();
               setOptionsOpen(true);
             }}
+            onOpenPrivacyPolicy={() => {
+              soundStudio.playButtonClick();
+              setPrivacyOpen(true);
+            }}
             onBackToMenu={handleReturnHome}
           />
         )}
@@ -285,6 +308,10 @@ export default function App() {
             onOpenOptions={() => {
               soundStudio.playButtonClick();
               setOptionsOpen(true);
+            }}
+            onOpenPrivacyPolicy={() => {
+              soundStudio.playButtonClick();
+              setPrivacyOpen(true);
             }}
             onBackToMenu={handleReturnHome}
           />
@@ -306,9 +333,29 @@ export default function App() {
             onSelectDifficulty={handleSelectDifficulty}
             onToggleSound={handleToggleSound}
             onToggleHaptics={handleToggleHaptics}
+            onOpenPrivacyPolicy={() => {
+              soundStudio.playButtonClick();
+              setPrivacyOpen(true);
+            }}
             onClose={() => {
               soundStudio.playButtonClick();
               setOptionsOpen(false);
+            }}
+          />
+        )}
+
+        {privacyOpen && (
+          <PrivacyPolicyModal
+            onResetProgress={handleResetProgress}
+            onClose={() => {
+              soundStudio.playButtonClick();
+              setPrivacyOpen(false);
+              if (
+                typeof window !== 'undefined' &&
+                window.location.pathname === '/privacy'
+              ) {
+                window.history.replaceState(null, '', '/');
+              }
             }}
           />
         )}

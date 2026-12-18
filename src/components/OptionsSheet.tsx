@@ -3,6 +3,7 @@ import {
   Award,
   Check,
   Coins,
+  FileText,
   Lock,
   Shield,
   Smartphone,
@@ -34,6 +35,7 @@ interface OptionsSheetProps {
   onSelectDifficulty: (id: DifficultyId) => void;
   onToggleSound: () => void;
   onToggleHaptics: () => void;
+  onOpenPrivacyPolicy: () => void;
   onClose: () => void;
 }
 
@@ -58,6 +60,7 @@ export function OptionsSheet({
   onSelectDifficulty,
   onToggleSound,
   onToggleHaptics,
+  onOpenPrivacyPolicy,
   onClose,
 }: OptionsSheetProps) {
   const [optionsTab, setOptionsTab] = useState<OptionsTab>('setup');
@@ -301,6 +304,31 @@ export function OptionsSheet({
                   </li>
                 </ul>
               </div>
+
+              {/* Privacy Policy */}
+              <button
+                type="button"
+                onClick={onOpenPrivacyPolicy}
+                className="w-full min-h-[52px] flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF6EC] hover:bg-[#F3EDE0] border border-[#E5DEC9] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <FileText
+                    className="w-4 h-4 text-[#1B4332] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#2C1E16]">
+                      Privacy Policy
+                    </div>
+                    <div className="text-xs text-[#5C4738]">
+                      On-device saves, offline play &amp; data controls
+                    </div>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-[#1B4332] whitespace-nowrap shrink-0">
+                  View
+                </span>
+              </button>
             </>
           )}
 

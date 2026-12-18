@@ -8,6 +8,7 @@ interface PauseModalProps {
   onRestart: () => void;
   onFinishRound: () => void;
   onOpenOptions: () => void;
+  onOpenPrivacyPolicy: () => void;
   onBackToMenu: () => void;
 }
 
@@ -16,6 +17,7 @@ export function PauseModal({
   onRestart,
   onFinishRound,
   onOpenOptions,
+  onOpenPrivacyPolicy,
   onBackToMenu,
 }: PauseModalProps) {
   return (
@@ -75,13 +77,22 @@ export function PauseModal({
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Restart</span>
           </button>
-          <button
-            type="button"
-            onClick={onBackToMenu}
-            className="w-full min-h-[44px] px-6 py-2.5 text-sm font-medium text-[#5C4738] hover:text-[#2C1E16] transition-colors whitespace-nowrap"
-          >
-            Back to Start
-          </button>
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              onClick={onBackToMenu}
+              className="min-h-[44px] px-4 py-2 text-sm font-medium text-[#5C4738] hover:text-[#2C1E16] transition-colors whitespace-nowrap"
+            >
+              Back to Start
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPrivacyPolicy}
+              className="min-h-[44px] px-4 py-2 text-sm font-medium text-[#5C4738] hover:text-[#2C1E16] transition-colors whitespace-nowrap"
+            >
+              Privacy Policy
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -95,6 +106,7 @@ interface GameOverModalProps {
   pointsBalance: number;
   onPlayAgain: () => void;
   onOpenOptions: () => void;
+  onOpenPrivacyPolicy: () => void;
   onBackToMenu: () => void;
 }
 
@@ -105,6 +117,7 @@ export function GameOverModal({
   pointsBalance,
   onPlayAgain,
   onOpenOptions,
+  onOpenPrivacyPolicy,
   onBackToMenu,
 }: GameOverModalProps) {
   const unlockedDetails = TROPHIES.filter((t) =>
@@ -242,6 +255,13 @@ export function GameOverModal({
               Start Screen
             </button>
           </div>
+          <button
+            type="button"
+            onClick={onOpenPrivacyPolicy}
+            className="w-full min-h-[44px] px-4 py-2 text-xs font-medium text-[#6E5849] hover:text-[#2C1E16] transition-colors whitespace-nowrap"
+          >
+            Privacy Policy
+          </button>
         </div>
       </div>
     </div>
